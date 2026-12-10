@@ -1,72 +1,91 @@
-# NeetCode Solutions — @lusieakiquata
+# LuKi — Hành trình luyện thuật toán & lập trình thi đấu
 
-> Synced automatically from [NeetCode.io](https://neetcode.io) · Repository: `neetcode-submissions`
+Repo cá nhân lưu lại quá trình học thuật toán của mình: các bài giải **NeetCode.io** (C++) cùng code luyện tay các cấu trúc dữ liệu thường gặp trong thi đấu — segment tree, lazy propagation, truy vấn đoạn…
 
----
-
-## What is this?
-
-[NeetCode.io](https://neetcode.io) is a coding interview preparation platform featuring curated problems, video solutions, and an in-browser code editor. This repository is automatically populated with your accepted (or all) solutions using the **GitHub Sync** feature.
+**26 bài NeetCode · 44 submissions · chủ yếu C++**
 
 ---
 
-## How GitHub Sync works
+## Cấu trúc repo
 
-1. **Connect your GitHub account** on [neetcode.io/profile/github](https://neetcode.io/profile/github).
-2. **Auto-commit** — every time you submit a solution on NeetCode, it is pushed here automatically (configurable by status).
-3. **Bulk Sync** — push all your past solutions at once from the GitHub settings page.
-4. **Manual sync** — from the submission history panel on any problem page, sync or remove individual submissions.
+```
+Data Structures & Algorithms/
+  <tên-bài>/
+    submission-0.cpp     ← submission đầu tiên
+    submission-1.cpp     ← các lần nộp sau (kể cả bản sai rồi sửa)
+subtext/
+  tree.cpp               ← segment tree: range sum + point update
+  query.cpp              ←segment tree: range min + point update
+  lazytree.cpp           ← segment tree + lazy propagation (range add)
+  test.cpp / test.py     ← code thử môi trường
+VS_Win/
+  test.cpp               ← khung test C++ trên Windows
+  pythoncode/hello.py    ← khung Python cơ bản
+.vscode/
+  tasks.json             ← task build g++ (MSYS2 UCRT64)
+```
+
+- Thư mục `Data Structures & Algorithms/` được **NeetCode GitHub Sync** tự động commit mỗi khi nộp bài, nên tên file/thư mục theo đúng quy ước của NeetCode.
+- `subtext/` và `VS_Win/` là code mình tự viết khi luyện tập, không qua NeetCode.
 
 ---
 
-## Repository structure
+## Kỹ thuật đã luyện
 
-Solutions are organized by topic folder, then problem ID. Each submission is stored as a separate file:
-
-```
-<topic-folder>/
-  <problem-id>/
-    submission-0.<ext>   ← first submission
-    submission-1.<ext>   ← second submission
-    ...
-```
-
-**Example:**
-```
-Data Structures & Algorithms/two-integer-sum/submission-0.py
-Data Structures & Algorithms/binary-search/submission-0.ts
-Python For Beginners/python-hello-world/submission-0.py
-```
-
----
-
-## Supported languages
-
-| Language | Extension |
+| Kỹ thuật | Bài tiêu biểu |
 |---|---|
-| Python | `.py` |
-| JavaScript | `.js` |
-| TypeScript | `.ts` |
-| Java | `.java` |
-| C++ | `.cpp` |
-| C# | `.cs` |
-| Go | `.go` |
-| Rust | `.rs` |
-| Kotlin | `.kt` |
-| Swift | `.swift` |
-| SQL | `.sql` |
+| Hash map / mảng đếm | `is-anagram`, `duplicate-integer`, `anagram-groups`, `top-k-elements-in-list` |
+| Two pointers | `two-integer-sum-ii`, `max-water-container`, `trapping-rain-water`, `three-integer-sum` |
+| Sliding window | `longest-substring-without-duplicates`, `minimum-window-with-characters`, `permutation-string` |
+| Monotonic stack | `daily-temperatures`, `minimum-stack` |
+| Monotonic deque | `sliding-window-maximum` |
+| Binary search | `binary-search` |
+| Prefix / suffix tích | `products-of-array-discluding-self` |
+| Priority queue | `top-k-elements-in-list` |
+| Segment tree | `subtext/tree.cpp`, `subtext/query.cpp`, `subtext/lazytree.cpp` |
+| Lazy propagation | `subtext/lazytree.cpp` |
+| Tối ưu C++ | `#pragma GCC optimize("O3")`, `target("avx2,bmi,bmi2,lzcnt,popcnt")` trong vài submission |
 
 ---
 
-## Settings
+## Danh sách bài đã làm
 
-Manage your sync preferences at [neetcode.io/profile/github](https://neetcode.io/profile/github):
+| Nhóm | Bài |
+|---|---|
+| Arrays & Hashing | duplicate-integer, is-anagram, two-integer-sum, anagram-groups, top-k-elements-in-list, products-of-array-discluding-self, valid-sudoku, longest-consecutive-sequence, string-encode-and-decode |
+| Two Pointers | is-palindrome, two-integer-sum-ii, max-water-container, trapping-rain-water, three-integer-sum |
+| Sliding Window | buy-and-sell-crypto, longest-substring-without-duplicates, longest-repeating-substring-with-replacement, permutation-string, minimum-window-with-characters, sliding-window-maximum |
+| Stack | validate-parentheses, minimum-stack, evaluate-reverse-polish-notation, daily-temperatures |
+| Binary Search | binary-search |
+| Linked List | merge-k-sorted-linked-lists |
 
-- **Auto-commit toggle** — enable or disable automatic commits on submission
-- **Status filter** — sync all submissions or accepted only
-- **Rename repository** — rename this repo or start fresh with a new one
-- **Bulk Sync** — push all past solutions at once (rate-limited)
+Mỗi bài có thể có nhiều submission — đó là các phiên bản mình nộp dần (bản đầu, các bản sửa, bản tối ưu).
 
 ---
 
-*Generated by [NeetCode GitHub Integration](https://neetcode.io)*
+## Build & chạy thử
+
+Submissions NeetCode có dạng `class Solution` (không có `main`), muốn chạy local thì thêm hàm `main` và test case của bạn.
+
+C++17 với g++ (MSYS2 UCRT64):
+
+```bash
+g++ -std=c++17 -O2 -Wall test.cpp -o test.exe
+./test.exe
+```
+
+Trong VS Code, `Ctrl+Shift+B` sẽ chạy task **"C/C++: g++.exe build active file"** (dùng `C:\msys64\ucrt64\bin\g++.exe` như cấu hình trong `.vscode/tasks.json`).
+
+---
+
+## Ghi chú
+
+- Các file trong `Data Structures & Algorithms/` do NeetCode sync tự động — sửa tay có thể bị ghi đè ở lần sync sau.
+- Một số file `.exe` trong `subtext/` và `VS_Win/` là sản phẩm build cũ được commit kèm.
+- README này viết lại từ bản mẫu mặc định của NeetCode để mô tả đúng nội dung repo.
+
+## Mục tiêu tiếp theo
+
+- Hoàn thành trọn bộ **NeetCode 150**.
+- Luyện thêm **Graph** (BFS/DFS, Dijkstra, DSU), **Dynamic Programming** và **Tree**.
+- Viết lại các cấu trúc trong `subtext/` theo phong cách template C++ dùng lại được cho nhiều bài.
